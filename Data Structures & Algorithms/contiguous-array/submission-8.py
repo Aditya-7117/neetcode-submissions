@@ -1,0 +1,24 @@
+class Solution:
+    def findMaxLength(self, nums: List[int]) -> int:
+        zero, one = 0, 0 
+        res = 0
+
+        diff_index = {} # count[1] - count[0] until this index -> index
+
+        for i, n in enumerate(nums):
+            if n == 0:
+                zero += 1
+            else:
+                one += 1
+            
+            if one - zero not in diff_index:
+                diff_index[one - zero] = i
+
+            if one == zero:
+                res = one + zero
+            else:
+                index = diff_index[one - zero]
+                res = max(res, i - index)
+        return res 
+
+
